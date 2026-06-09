@@ -1,0 +1,15 @@
+function Particle(){
+this.postion = new Point(); this . velocity =
+                                        new Point();
+this.acceleration = new Point(); this.age = 0;
+}
+Particle.prototype.initialize = 
+function(x, y, dx, dy) {
+this.position.x = x; this .position.y = y;
+this.velocity.x = dx; this.velocity.y = dy;
+this.acceleration.x = dx *
+                  settings.paricles.effect;
+this.acceleration.y = dy *
+                    settings.paricles.effect;
+this.age = 0;
+};

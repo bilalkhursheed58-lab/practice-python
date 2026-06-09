@@ -1,0 +1,44 @@
+// Point class
+function Point() {
+    this.x = 0;
+    this.y = 0;
+}
+
+// Settings object
+const settings = {
+    Particles: {
+        effect: 0.5
+    }
+};
+
+// Particle class
+function Particle() {
+    this.position = new Point();
+    this.velocity = new Point();
+    this.acceleration = new Point();
+    this.age = 0;
+}
+
+// Initialize particle
+Particle.prototype.initialize = function (x, y, dx, dy) {
+    this.position.x = x;
+    this.position.y = y;
+
+    this.velocity.x = dx;
+    this.velocity.y = dy;
+
+    this.acceleration.x = dx * settings.Particles.effect;
+    this.acceleration.y = dy * settings.Particles.effect;
+
+    this.age = 0;
+};
+
+// Create and test a particle
+let particle = new Particle();
+
+particle.initialize(10, 20, 5, 6);
+
+console.log("Position:", particle.position);
+console.log("Velocity:", particle.velocity);
+console.log("Acceleration:", particle.acceleration);
+console.log("Age:", particle.age);
